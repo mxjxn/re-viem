@@ -1,0 +1,17 @@
+{:dev-http {8080 {:roots ["public" "out/example"]
+                  :host "localhost"}}
+ :nrepl {:port 30334}
+ :builds
+ {:example {:target :browser
+            :devtools {:repl-init-ns example.core}
+            :npm-deps {:viem "^2"
+                       :react "^18"
+                       "react-dom" "^18"}
+            :modules {:main {:entries [example.core]
+                             :init-fn example.core/init}}
+            :output-dir "out/example"
+            :asset-path "/"}}
+ :lib {:target :npm-module
+       :npm-deps {:viem "^2"}
+       :entries [re-viem.core re-viem.effects re-viem.events re-viem.subs]
+       :output-dir "out/lib"}}}
