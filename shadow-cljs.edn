@@ -1,4 +1,5 @@
-{:dev-http {8080 {:roots ["public" "out/example"]
+{:source-paths ["src" "test"]
+ :dev-http {8080 {:roots ["public" "out/example"]
                   :host "localhost"}}
  :nrepl {:port 30334}
  :builds
@@ -11,6 +12,10 @@
                              :init-fn example.core/init}}
             :output-dir "out/example"
             :asset-path "/"}}
+ :test {:target :node-test
+        :output-to "out/test.js"
+        :ns-regexp "-test$"
+        :autorun true}
  :lib {:target :npm-module
        :npm-deps {:viem "^2"}
        :entries [re-viem.core re-viem.effects re-viem.events re-viem.subs]
