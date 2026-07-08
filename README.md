@@ -106,6 +106,13 @@ npm install
 npx shadow-cljs watch example   # browser app at localhost:8080
 ```
 
+## Testing
+
+```bash
+npx shadow-cljs compile test
+node out/test.js
+```
+
 ## License
 
 MIT
